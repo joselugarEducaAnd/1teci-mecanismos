@@ -93,7 +93,7 @@
 <p>Llamamos elemento <strong>motriz</strong> al que <strong>inicia</strong> el movimiento y elemento <strong>conducido</strong> al que lo <strong>recibe</strong>.&nbsp;</p>
 <p>Por convenio, denominaremos <strong>con el número 1 al elemento motriz y con el 2 al conducido.</strong> Si hay mas de dos elementos encadenados en un mismo mecanismo, los numeraremos por el orden en que se transmiten el movimiento entre ellos. Así, para cada pareja de ruedas que consideremos, la motriz siempre será la de número menor y la conducida la de número mayor.</p>
 <h1><strong>Fórmula fundamental del movimiento</strong></h1>
-<p>En todos los mecanismos de transmisión de movimiento circular mediante ruedas y poleas, se cumple la siguiente fórmula, que proviene de considerar que la velocidad tangencial en las dos ruedas debe ser la misma (no deslizan entre sí):</p>
+<p>En todos los mecanismos de transmisión de movimiento circular mediante ruedas y poleas, se cumple la siguiente fórmula, que proviene de considerar que la velocidad tangencial (la velocidad con la que avanza un punto del borde de cada rueda) debe ser la misma en las dos, porque no deslizan entre sí:</p>
 <div class="marco-formula"><p class="formula-bloque">\[n_{1}\cdot D _{1}=n_{2}\cdot D _{2}\]</p></div>
 <p>Donde:</p>
 <ul>
@@ -135,7 +135,7 @@
 <p>Donde:</p>
 <ul>
 <li><strong>F<sub>a</sub>:&nbsp;</strong><strong>fuerza axial mínima a ejercer entre las ruedas para que no deslicen entre sí, en newtons (N).</strong></li>
-<li><strong>P:</strong> potencia a transmitir, en vatios (W)</li>
+<li><strong>P:</strong> potencia a transmitir, en vatios (W); aquí «potencia» es la energía que se transmite cada segundo, no la fuerza que en las palancas también llamábamos potencia</li>
 <li><strong>μ:</strong> coeficiente de rozamiento (entre 0 y 1, adimensional)</li>
 <li><strong>n<sub>1</sub>:</strong> régimen de giro de la rueda motriz, en revoluciones por minuto (rpm)</li>
 <li><strong>D<sub>1</sub>:</strong> diámetro de la rueda motriz, en metros (m)</li>
@@ -148,11 +148,13 @@
 <h2>Ruedas de fricción exteriores</h2>
 <p>Ambas ruedas contactan entre sí mediante sus periferias, como se ve en la imagen:</p>
 <p><img src="../content/resources/fricc-ext.jpeg" width="400" height="339" style="display: block; margin-left: auto; margin-right: auto;" alt="Ruedas de fricción exteriores en contacto por sus periferias."></p>
+<p>En el punto de contacto, el borde de la motriz arrastra al de la conducida hacia el lado contrario, así que <strong>las dos ruedas giran en sentidos opuestos</strong>: si la 1 gira en sentido horario, la 2 gira en sentido antihorario.</p>
 <p>Además de la <strong>relación de transmisión</strong> y de la <strong>fórmula fundamental del movimiento</strong> que ya hemos visto, un parámetro importante de las ruedas de fricción es la <strong>distancia entre ejes (e)</strong>, que se calcula como el valor medio de los diámetros de la rueda motriz y la conducida:</p>
 <div class="marco-formula"><p class="formula-bloque">\[e=\frac{D_{1}+D_{2}}{2}\]</p></div>
 <h2>Ruedas de fricción interiores</h2>
 <p>En este caso una de las ruedas es mucho mayor que la otra y se utiliza su superficie interior para transmitir el movimiento. Puedes ver un esquema de este mecanismo a continuación:</p>
 <p><img src="../content/resources/friccion-interior.svg" width="520" height="380" style="display: block; margin-left: auto; margin-right: auto; max-width: 100%; height: auto;" alt="Ruedas de fricción interiores: la rueda pequeña, de diámetro D1, gira dentro de la grande y toca su superficie interior, de diámetro D2; las dos giran en el mismo sentido y e es la distancia entre sus centros."><a class="ampliar-fig" href="../content/resources/friccion-interior.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>Aquí la rueda pequeña empuja la superficie interior de la grande hacia su mismo lado, así que <strong>las dos giran en el mismo sentido</strong>.</p>
 <p>En este tipo de mecanismo, <strong>la rueda pequeña suele ser siempre la motriz.</strong>Teniendo en cuenta esto, podemos calcular la distancia entre ejes como:</p>
 <div class="marco-formula"><p class="formula-bloque">\[e=\frac{D_{2}-D_{1}}{2}\]</p></div>
 <p><em>Si la motriz fuese la rueda grande, la anterior expresión nos daría un resultado negativo. En ese caso simplemente tenemos que quitarle el signo menos y nos sirve el resultado para saber la distancia entre ejes.</em></p>
@@ -208,6 +210,7 @@
 <p>Tanto la fórmula fundamental del movimiento como las expresiones de la relación de transmisión son las que hemos visto al principio de esta sección y que servían para las ruedas de fricción, es decir:</p>
 <p class="formula-bloque">\[n_{1}\cdot D _{1}=n_{2}\cdot D _{2}\]</p>
 <div class="marco-formula"><p class="formula-bloque">\[i=\frac{n_{2}}{n_{1}}=\frac{D_{1}}{D_{2}}\]</p></div>
+<p>¿Y el sentido de giro? Con la correa <strong>abierta</strong> (sin cruzar), las dos poleas giran <strong>en el mismo sentido</strong>. Si la correa se monta <strong>cruzada</strong>, en forma de ocho, el sentido se invierte. La velocidad es la misma en los dos montajes: lo único que cambia es el sentido.</p>
 <p>Se pueden utilizar diferentes tipos de correas (con sus poleas adecuadas, por supuesto) según la aplicación. Las más utilizadas son las <strong>trapezoidales</strong> y las <strong>planas</strong>, aunque también pueden utilizarse de <strong>sección redonda</strong> en máquinas con velocidades muy lentas.</p>
 <div class="exe-fx exe-tabs">
 <h2>Correas trapezoidales</h2>
