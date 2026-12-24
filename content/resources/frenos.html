@@ -77,7 +77,7 @@ const lim=(v,a,b)=>Math.max(a,Math.min(b,v)), suave=t=>{t=lim(t,0,1);return t*t*
 // Visor 3D. El corte es un plano fijo: las piezas giran por detrás y la cara cortada se rellena al vuelo (stencil), así que no gira con ellas.
 // tabla de materiales: [color, metal, rugosidad, color de la sección, ángulo del rayado]
 function Visor(host,MT,CORTES,lados){
-  let R; try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,stencil:true});}catch(e){host.querySelector('.nowebgl').style.display='flex';return null;}
+  let R; try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,stencil:true,preserveDrawingBuffer:true});}catch(e){host.querySelector('.nowebgl').style.display='flex';return null;}
   R.setPixelRatio(Math.min(devicePixelRatio||1,2)); R.outputEncoding=THREE.sRGBEncoding; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=.98; R.localClippingEnabled=true;
   R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap; R.domElement.setAttribute('aria-hidden','true'); host.prepend(R.domElement);
   const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(24,1,1,600), sr=c=>new THREE.Color(c).convertSRGBToLinear();
@@ -125,11 +125,11 @@ function Visor(host,MT,CORTES,lados){
     if(k){e.preventDefault();V.orbita(o.az+k[0],o.el+k[1]);}else if(e.key==='+')V.zoom(.85);else if(e.key==='-')V.zoom(1/.85);});
   host.querySelector('[data-z="+"]').onclick=()=>V.zoom(.85); host.querySelector('[data-z="-"]').onclick=()=>V.zoom(1/.85); host.querySelector('[data-z="0"]').onclick=()=>V.mira(V.vista);
   // ---- dibujo: a demanda, o continuo mientras V.anima devuelva true
-  let pend=false,tam='',ant=0,enPantalla=true;
+  let pend=false,tam='',ant=0,enPantalla=true,fuerza=true; // fuerza: dibuja aunque no se vea (primera vez, cambio de tamaño, impresión)
   V.pinta=()=>{if(pend)return;pend=true;requestAnimationFrame(cuadro);};
-  const cuadro=t=>{pend=false;const dt=ant?Math.min((t-ant)/1000,.1):0;const sigue=V.anima?V.anima(dt):false;if(enPantalla)V.dibuja();ant=sigue?t:0;if(sigue)V.pinta();};
+  const cuadro=t=>{pend=false;const dt=ant?Math.min((t-ant)/1000,.1):0;const sigue=V.anima?V.anima(dt):false;if(enPantalla||fuerza){fuerza=false;V.dibuja();}ant=sigue?t:0;if(sigue)V.pinta();};
   new IntersectionObserver(e=>{enPantalla=e[0].isIntersecting;if(enPantalla)V.pinta();}).observe(host);
-  new ResizeObserver(()=>V.pinta()).observe(host);
+  new ResizeObserver(()=>{fuerza=true;V.pinta();}).observe(host); addEventListener('beforeprint',()=>V.dibuja());
   V.dibuja=()=>{const w=host.clientWidth,h=host.clientHeight,k=w+'x'+h; if(!w||!h||!V.vista)return;
     if(k!==tam){tam=k;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
     const v=V.vista,tg=Math.tan(12*Math.PI/180),movil=w<600,ancho=movil?v.w*1.04:v.w+v.w*(v.margen??.62)*(700/Math.max(w,700)),D=Math.max(v.h/2/tg,ancho/2/(tg*cam.aspect))*V.orb.z,{az,el}=V.orb;
@@ -138,7 +138,7 @@ function Visor(host,MT,CORTES,lados){
     R.render(sc,cam); V.rotula();};
   V.ponCorte=b=>{V.corte=b;for(const k in mc){const m=mc[k];if(m.userData.planos){m.clippingPlanes=b?m.userData.planos:null;m.needsUpdate=true;}}V.pinta();};
   // ---- rótulos: V.rot = [{n, p:()=>Vector3, l:0|1}], V.marcas = [{t,p,c}] (círculos con número)
-  const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','rot'); svg.setAttribute('role','group'); svg.setAttribute('aria-label','Nombres de las piezas'); host.appendChild(svg);
+  const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','rot'); svg.setAttribute('role','group'); svg.setAttribute('aria-label','Nombres de las piezas'); svg.setAttribute('preserveAspectRatio','none'); host.appendChild(svg); // los nombres se estiran con el dibujo al imprimir
   const lista=host.parentNode.querySelector('.lista'), mide=document.createElement('canvas').getContext('2d'); mide.font="bold 14px Verdana,'DejaVu Sans',Arial,sans-serif";
   let clave='';
   V.oculta=n=>V.vis[n]===false;
@@ -152,7 +152,7 @@ function Visor(host,MT,CORTES,lados){
       for(const r of S){const t=r.oc?`${r.k+1} ¿…?`:r.n,w=mide.measureText(t).width+12,x0=l?W-8-w:8,xe=l?x0:x0+w;
         h+=`<g class="p ${r.oc?'oc':''}" data-n="${r.n}" ${V.vis._modo?`tabindex="0" role="button" aria-label="${r.oc?'Número '+(r.k+1)+', nombre oculto. Pulsa para verlo':r.n}"`:''}><path d="M${xe} ${r.ly}L${r.x} ${r.y}" stroke="#fff" stroke-width="3.6"/><path d="M${xe} ${r.ly}L${r.x} ${r.y}" stroke="#1f2433" stroke-width="1.3"/><circle cx="${r.x}" cy="${r.y}" r="3.2" fill="#1f2433" stroke="#fff"/><rect x="${x0}" y="${r.ly-12}" width="${w}" height="24" rx="5" fill="#fffffff0" stroke="#c4cad6"/><text x="${x0+6}" y="${r.ly+5}">${t}</text></g>`;}}
     for(const m of M)h+=`<circle cx="${m.q[0]}" cy="${m.q[1]}" r="${movil?9:12}" fill="${m.c||'#b83a06'}" stroke="#fff" stroke-width="2"/><text x="${m.q[0]}" y="${m.q[1]+5}" text-anchor="middle" style="fill:#fff;font-size:${movil?11:14}px">${m.t}</text>`;
-    svg.innerHTML=h; if(foco){const e=[...svg.querySelectorAll('.p')].find(e=>e.dataset.n===foco);if(e)e.focus();}
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=h; if(foco){const e=[...svg.querySelectorAll('.p')].find(e=>e.dataset.n===foco);if(e)e.focus();}
     if(lista){const lh=L.map(r=>`<button data-n="${r.n}" ${V.vis._modo?'':'tabindex="-1"'}><b>${r.k+1}</b> ${r.oc?'¿…?':r.n}</button>`).join('');if(lista.innerHTML!==lh){lista.innerHTML=lh;if(fl){const e=[...lista.children].find(e=>e.dataset.n===fl);if(e)e.focus();}}}};
   const alterna=e=>{const p=e.target.closest('[data-n]');if(!p||!V.vis._modo)return;V.vis[p.dataset.n]=V.oculta(p.dataset.n);V.rotula();};
   for(const q of [svg,lista])if(q){q.addEventListener('click',alterna);} svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();alterna(e);}});
