@@ -87,7 +87,8 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mss29609-ocife014a" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<style>.exe-content{--chrome:#817431;--chrome-osc:#60551f;--chrome-tinte:#f9f7ee;--chrome-linea:#ded8b8}.exe-content p.formula-bloque{margin:.9rem 0}.exe-content .marco-formula{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:.55rem 1.6rem}</style><div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Consiste en la transmisión de movimiento desde una rueda dentada llamada <strong>piñón</strong> a otro engranaje rectilíneo (una pieza recta con dientes) llamado <strong>cremallera</strong>. Los dientes de la cremallera son trapezoidales.</p>
+<style>.exe-content{--chrome:#817431;--chrome-osc:#60551f;--chrome-tinte:#f9f7ee;--chrome-linea:#ded8b8}.exe-content p.formula-bloque{margin:.9rem 0}.exe-content .marco-formula{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:.55rem 1.6rem}</style><div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Aquí aprenderás a calcular cuánto avanza una pieza cuando otra gira, y con qué fuerza. Con esta página puedes hacer B12, B13 y B14 de la relación.</p>
+<p>El piñón-cremallera transmite el movimiento desde una rueda dentada llamada <strong>piñón</strong> a otro engranaje rectilíneo (una pieza recta con dientes) llamado <strong>cremallera</strong>. Los dientes de la cremallera son trapezoidales.</p>
 <p><img src="../content/resources/pinon-cremallera.svg" alt="Animación del mecanismo piñón-cremallera: al girar el piñón en un sentido y en otro, la cremallera avanza y retrocede en línea recta." width="540" height="297" style="display: block; margin-left: auto; margin-right: auto; max-width: 100%; height: auto;"><a class="ampliar-fig" href="../content/resources/pinon-cremallera.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
 <p>Este es un mecanismo <strong>reversible</strong>, por lo que funciona de las dos maneras posibles:</p>
 <ul>
@@ -104,8 +105,9 @@
 <li>en la dirección de cremallera de un coche:</li>
 </ul>
 <p style="padding-left: 30px;"><img src="../content/resources/direccion.gif" alt="Animación de la dirección de cremallera de un coche, del volante a las ruedas." width="401" height="221" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<p>En realidad, este mecanismo es un caso particular de los <strong>engranajes</strong> que ya hemos estudiado. La diferencia es que ahora uno de los engranajes no es una rueda sino una pieza recta. Podemos calcular el <strong>desplazamiento</strong> (avance) y la <strong>velocidad</strong> de la cremallera en función del <strong>módulo (m)</strong> o el <strong>paso (p)</strong> del engranaje con estas expresiones:</p>
+<p>En realidad, este mecanismo es un caso particular de los <strong>engranajes</strong> que ya hemos estudiado. La diferencia es que ahora uno de los engranajes no es una rueda sino una pieza recta.</p>
 <p>Para que engranen, el piñón y la cremallera tienen el mismo paso. En la cremallera se mide directamente: es la distancia entre dos dientes consecutivos. Por ejemplo, si una cremallera tiene 4 dientes en cada 10 cm, su paso es 2,5 cm. Por cada vuelta, el piñón empuja tantos dientes como tiene, así que la cremallera avanza p · Z.</p>
+<p>Con eso se calculan el <strong>avance</strong> y la <strong>velocidad</strong> de la cremallera, a partir del <strong>módulo (m)</strong> o del <strong>paso (p)</strong>:</p>
 <h1><strong>Avance de la cremallera (A<sub>C</sub>)</strong></h1>
 <div class="marco-formula"><p class="formula-bloque">\[A_{C}=m\cdot \pi \cdot Z\cdot n'=p\cdot Z\cdot n'\]</p></div>
 <p>Donde:</p>
@@ -113,6 +115,7 @@
 <li><strong>A<sub>C</sub>:&nbsp;</strong>avance de la cremallera, en&nbsp;<strong>milímetros (mm)</strong></li>
 <li><strong>m: </strong>módulo del engranaje, en<strong> milímetros (mm)</strong></li>
 <li><strong>p: </strong>paso del engranaje, en <strong>milímetros (mm)</strong></li>
+<li><strong>Z:</strong> número de dientes del piñón</li>
 <li><strong>n':</strong>&nbsp;número de vueltas que ha dado el piñón</li>
 </ul>
 <h1><strong>Velocidad de la cremallera (v<sub>C</sub>)</strong></h1>
@@ -122,6 +125,7 @@
 <li><strong>v<sub>C</sub>:&nbsp;</strong>velocidad de la cremallera, en <strong>milímetros por minuto (mm/min)</strong></li>
 <li><strong>m: </strong>módulo del engranaje, en<strong> milímetros (mm)</strong></li>
 <li><strong>p: </strong>paso del engranaje, en <strong>milímetros (mm)</strong></li>
+<li><strong>Z:</strong> número de dientes del piñón</li>
 <li><strong>n:</strong> régimen de giro del piñón, en <strong>rpm</strong><strong></strong></li>
 </ul>
 
@@ -167,13 +171,8 @@
 <div id="idevice-mss29609-62prbmwz2" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
 <div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Es el mecanismo formado por un <strong>tornillo</strong> (también llamado <strong>husillo</strong>) y una <strong>tuerca</strong> que enroscan entre sí. Es un mecanismo <strong>irreversible</strong>, pues sólo puede transformar movimiento circular en lineal, pero no al revés.</p>
 <p><img src="../content/resources/tornillo-tuerca.gif" alt="Animación del mecanismo tornillo-tuerca." width="350" height="263" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<p>Transforma el movimiento de giro en rectilíneo cuando a uno de los dos elementos (tornillo o tuerca) se le impide girar o desplazarse o ambas cosas a la vez. Se pueden dar los siguientes casos:</p>
-<ul>
-<li><strong>Tuerca fija</strong> (no gira ni se desplaza), el tornillo se desplaza a la vez que gira.</li>
-<li><strong>Tornillo fijo</strong> (no gira ni se desplaza), la tuerca se desplaza a la vez que gira.</li>
-<li><strong>Tuerca impedida en el giro y el tornillo impedido el desplazamiento</strong>, el tornillo gira&nbsp;y la tuerca se desplaza.</li>
-<li><strong>Tornillo impedido en el giro y la tuerca impedida en el desplazamiento</strong>, la tuerca&nbsp;gira y el tornillo se desplaza.</li>
-</ul>
+<p>Según qué pieza se sujete, gira una y avanza la misma o la otra. Los cuatro montajes están en el simulador de más abajo, con el nombre de la última columna:</p>
+<table class="tabla-datos"><thead><tr><th>¿Qué gira?</th><th>¿Qué avanza?</th><th>En el simulador</th></tr></thead><tbody><tr><td>El tornillo</td><td>El tornillo</td><td>Tornillo con tuerca fija</td></tr><tr><td>La tuerca</td><td>La tuerca</td><td>Tuerca sobre tornillo fijo</td></tr><tr><td>El tornillo</td><td>La tuerca</td><td>Tornillo giratorio y tuerca guiada</td></tr><tr><td>La tuerca</td><td>El tornillo</td><td>Tuerca giratoria y tornillo guiado</td></tr></tbody></table>
 <p><br>Sus principales <strong>ventajas</strong> son:</p>
 <ul>
 <li>Al ser un mecanismo irreversible, una vez pare el giro del tornillo o de la tuerca, el mecanismo queda <strong>bloqueado</strong>, lo que aporta seguridad.</li>
