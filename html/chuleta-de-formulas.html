@@ -124,6 +124,10 @@
 <p>Longitud del diente.</p>
 <div class="marco-formula"><p class="formula-bloque">\[h=2,25\cdot m\]</p></div>
 <p>Altura del diente.</p>
+<div class="marco-formula"><p class="formula-bloque">\[h_{1}=m\]</p></div>
+<p>Cabeza del diente: lo que sobresale del diámetro primitivo.</p>
+<div class="marco-formula"><p class="formula-bloque">\[h_{2}=1,25\cdot m\]</p></div>
+<p>Pie del diente: lo que se hunde desde el diámetro primitivo.</p>
 <div class="marco-formula"><p class="formula-bloque">\[s=\frac{19}{40}p\]</p></div>
 <p>Grueso del diente.</p>
 <div class="marco-formula"><p class="formula-bloque">\[w=\frac{21}{40}p\]</p></div>
@@ -132,6 +136,8 @@
 <p>Distancia entre ejes.</p>
 <div class="marco-formula"><p class="formula-bloque">\[i_{total}=i_{1}\cdot i_{2}\cdot \ldots \cdot i_{n}\]</p></div>
 <p>Relación de transmisión global de un tren: producto de las parciales.</p>
+<div class="marco-formula"><p class="formula-bloque">\[n_{2}=\frac{n_{1}\cdot e}{Z}\]</p></div>
+<p>Tornillo sin fin y corona. n<sub>1</sub> = velocidad del tornillo, n<sub>2</sub> = velocidad de la corona, e = número de entradas del tornillo (aquí no es la distancia entre ejes) y Z = dientes de la corona.</p>
 <p><strong>Caja de velocidades:</strong> entre los mismos dos ejes, la suma de dientes de cada pareja engranada es constante.</p>
 <p><a href="../html/engranajes-y-cadenas.html">Ver 2.3.2. Engranajes y cadenas</a>.</p>
 <h2>Piñón-cremallera y tornillo-tuerca</h2>
@@ -151,6 +157,8 @@
 <h2>Excéntrica, leva y biela-manivela</h2>
 <div class="marco-formula"><p class="formula-bloque">\[d=\frac{R-r}{2}\]</p></div>
 <p>Excentricidad. R = radio mayor, r = radio menor.</p>
+<div class="marco-formula"><p class="formula-bloque">\[c=2\cdot d\]</p></div>
+<p>Carrera de la excéntrica: el doble de la excentricidad.</p>
 <div class="marco-formula"><p class="formula-bloque">\[c=R-r\]</p></div>
 <p>Carrera del seguidor de una leva: lo que sube y baja en una vuelta. Mismo papel que la <em>c</em> del pistón en biela-manivela; no confundir con la excentricidad <em>d</em>, que es la mitad.</p>
 <div class="marco-formula"><p class="formula-bloque">\[c=2\cdot r\]</p></div>
@@ -159,12 +167,16 @@
 <h2>Volante de inercia</h2>
 <div class="marco-formula"><p class="formula-bloque">\[I=\frac{1}{2}\cdot m\cdot r^{2}\]</p></div>
 <p>Momento de inercia de un disco macizo. m = masa (kg) · r = radio (m).</p>
+<div class="marco-formula"><p class="formula-bloque">\[m=\rho \cdot V\]</p></div>
+<p>Masa de un disco cuando te dan el material. ρ = densidad (kg/m³) · V = volumen (m³), que en un disco macizo es π · r<sup>2</sup> · espesor, con las medidas en metros.</p>
 <div class="marco-formula"><p class="formula-bloque">\[\omega=\frac{2\pi \cdot n}{60}\]</p></div>
 <p>Velocidad angular. n = rpm, ω en rad/s.</p>
 <div class="marco-formula"><p class="formula-bloque">\[E_{C}=\frac{1}{2}\cdot I\cdot \omega ^{2}\]</p></div>
 <p>Energía cinética de rotación.</p>
 <div class="marco-formula"><p class="formula-bloque">\[C_{f}=\frac{\omega _{max}-\omega _{min}}{\omega _{med}}\]</p></div>
 <p>Coeficiente de fluctuación.</p>
+<div class="marco-formula"><p class="formula-bloque">\[\omega _{med}=\frac{\omega _{max}+\omega _{min}}{2}\]</p></div>
+<p>Velocidad angular media.</p>
 <div class="marco-formula"><p class="formula-bloque">\[\Delta W=\frac{1}{2}\cdot I\cdot (\omega _{max}^{2}-\omega _{min}^{2})\]</p></div>
 <p>Energía que fluctúa entre la vuelta más rápida y la más lenta.</p>
 <p><a href="../html/acumuladores-de-energia.html">Ver 4.1. Acumuladores de energía</a>.</p>
@@ -173,6 +185,8 @@
 <p>Energía disipada. z = número de superficies de rozamiento (cuenta las pastillas o las zapatas, no lo des por uno) · μ = coeficiente de rozamiento · F = fuerza de cada superficie (N) · D = diámetro de la zona de contacto (m) · n' = vueltas hasta pararse. La E<sub>C</sub> que hay que disipar es la del volante o la masa que se frena, de la fórmula de arriba.</p>
 <div class="marco-formula"><p class="formula-bloque">\[P=\frac{Q_{D}}{t}\]</p></div>
 <p>Potencia media disipada. t = tiempo de frenado (s).</p>
+<div class="marco-formula"><p class="formula-bloque">\[t=\frac{n'}{n_{med}}\]</p></div>
+<p>Tiempo de frenado, si la deceleración es uniforme. n' = vueltas hasta pararse · n<sub>med</sub> = velocidad media en vueltas por segundo: la mitad de la inicial, con las rpm divididas entre 60.</p>
 <p><a href="../html/disipadores-de-energia.html">Ver 4.2. Disipadores de energía</a>.</p>
 </div>
 </div>
