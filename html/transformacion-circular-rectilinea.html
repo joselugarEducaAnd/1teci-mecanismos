@@ -169,7 +169,7 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mss29609-62prbmwz2" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Es el mecanismo formado por un <strong>tornillo</strong> (también llamado <strong>husillo</strong>) y una <strong>tuerca</strong> que enroscan entre sí. Es un mecanismo <strong>irreversible</strong>, pues sólo puede transformar movimiento circular en lineal, pero no al revés.</p>
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Es el mecanismo formado por un <strong>tornillo</strong> (también llamado <strong>husillo</strong>) y una <strong>tuerca</strong> que enroscan entre sí. Es un mecanismo casi siempre <strong>irreversible</strong>: transforma movimiento circular en lineal, pero no al revés. Las excepciones son algunas roscas que avanzan mucho en cada vuelta. En los ejercicios, trátalo siempre como irreversible.</p>
 <p><img src="../content/resources/tornillo-tuerca.gif" alt="Animación del mecanismo tornillo-tuerca." width="350" height="263" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Según qué pieza se sujete, gira una y avanza la misma o la otra. Los cuatro montajes están en el simulador de más abajo, con el nombre de la última columna:</p>
 <table class="tabla-datos"><thead><tr><th>¿Qué gira?</th><th>¿Qué avanza?</th><th>En el simulador</th></tr></thead><tbody><tr><td>El tornillo</td><td>El tornillo</td><td>Tornillo con tuerca fija</td></tr><tr><td>La tuerca</td><td>La tuerca</td><td>Tuerca sobre tornillo fijo</td></tr><tr><td>El tornillo</td><td>La tuerca</td><td>Tornillo giratorio y tuerca guiada</td></tr><tr><td>La tuerca</td><td>El tornillo</td><td>Tuerca giratoria y tornillo guiado</td></tr></tbody></table>
@@ -184,7 +184,7 @@
 <p><img src="../content/resources/gato-coche.gif" alt="Animación de un gato de coche de tijera accionado por tornillo." width="400" height="230" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>En los tornillos, al igual que ocurría en los engranajes, también existe un parámetro llamado <strong>paso</strong>. En este caso, el paso del tornillo (al que también se denota por la letra p) es la <strong>distancia que hay entre dos filetes de la rosca</strong>:</p>
 <p><img src="../content/resources/paso-tornillo.png" width="301" height="129" style="display: block; margin-left: auto; margin-right: auto;" alt="Paso de rosca: distancia entre dos filetes consecutivos del tornillo."></p>
-<p>Además, las roscas pueden ser <strong>simples</strong> o estar formadas por <strong>varios canales</strong> paralelos entre sí. Al número de canales que tiene una tuerca se le llama <strong>entradas (e)</strong>. No confundas esta e con la distancia entre ejes de las ruedas, que usa la misma letra. Las roscas <strong>simples</strong> tienen <strong>e = 1</strong>, pero puede haber roscas <strong>dobles (e=2)</strong>, <strong>triples (e=3)</strong>, etc.</p>
+<p>Además, las roscas pueden ser <strong>simples</strong> o estar formadas por <strong>varios canales</strong> paralelos entre sí. Al número de canales que tiene una rosca se le llama <strong>entradas (e)</strong>. No confundas esta e con la distancia entre ejes de las ruedas, que usa la misma letra. Las roscas <strong>simples</strong> tienen <strong>e = 1</strong>, pero puede haber roscas <strong>dobles (e=2)</strong>, <strong>triples (e=3)</strong>, etc.</p>
 <p><img src="../content/resources/tipos-roscas.png" width="401" height="293" style="display: block; margin-left: auto; margin-right: auto;" alt="Roscas simple, doble y triple, con el paso P y el avance L por vuelta."></p>
 <p>Sabiendo esto, podemos calcular algunos valores importantes para los mecanismos tornillo-tuerca en función del paso (p) y del número de entradas (e):</p>
 <h1><strong>Avance del tornillo o de la tuerca (A<sub>t</sub>):</strong></h1>
@@ -215,7 +215,7 @@
 <div class="marco-formula"><p class="formula-bloque">\[F=\frac{M\cdot 2\pi \cdot 1000 }{p\cdot e}\]</p></div>
 <p>Donde:&nbsp;</p>
 <ul>
-<li><strong>F:</strong>fuerza ejercida en el avance, en <strong>newtons (N)</strong></li>
+<li><strong>F:</strong> fuerza ejercida en el avance, en <strong>newtons (N)</strong></li>
 <li><strong>M:</strong> par de giro, en <strong>newtons-metro (N·m)</strong></li>
 <li><strong>p:</strong> paso de la rosca, en <strong>milímetros (mm)</strong></li>
 <li><strong>e:</strong> número de entradas de la rosca</li>
